@@ -1,0 +1,45 @@
+package com.klef.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.klef.model.Admin;
+import com.klef.service.AdminService;
+
+@RestController
+@RequestMapping("adminapi")
+public class AdminController
+{
+	@Autowired
+	private AdminService adminService;
+	
+	@PostMapping("/login")
+	public ResponseEntity<?> checkadminlogin(@RequestBody Admin a)
+	{
+		Admin admin = adminService.checkAdminLogin(a);
+		if(admin != null)
+		{
+			return ResponseEntity.status(200).body(admin);
+		}
+		else
+		{
+			//401 unauthorized acess
+			return ResponseEntity.status(401).body("Admin login failed");
+		}	
+	}
+	
+	@PostMapping("/addstudent")
+	public void addStudent(@RequestBody Student s)
+	{
+		try {
+			String msg = adminService.addStudent(s);
+			return ResponseEntity.status(201).body(msg);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+	}
+}
